@@ -1,0 +1,67 @@
+{
+  "name": "Error Handler - Ortopedia",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a4c960c6-8d31-4da6-8283-5b3951cc8fbc",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "valentinplanells@gmail.com",
+        "subject": "⚠️ Error en el flujo de la ortopedia",
+        "message": "=<div style=\"font-family: Arial, sans-serif; max-width: 500px; margin: 0 auto;\">   <h2 style=\"color: #c0392b;\">Se produjo un error en el flujo automático</h2>    <table style=\"width: 100%; border-collapse: collapse;\">     <tr>       <td style=\"padding: 8px; font-weight: bold; border-bottom: 1px solid #eee;\">Workflow:</td>       <td style=\"padding: 8px; border-bottom: 1px solid #eee;\">{{ $json.workflow.name }}</td>     </tr>     <tr>       <td style=\"padding: 8px; font-weight: bold; border-bottom: 1px solid #eee;\">Nodo que falló:</td>       <td style=\"padding: 8px; border-bottom: 1px solid #eee;\">{{ $json.execution.error.node.name }}</td>     </tr>     <tr>       <td style=\"padding: 8px; font-weight: bold; border-bottom: 1px solid #eee;\">Mensaje de error:</td>       <td style=\"padding: 8px; border-bottom: 1px solid #eee;\">{{ $json.execution.error.message }}</td>     </tr>   </table>    <p style=\"margin-top: 20px; color: #7f8c8d; font-size: 13px;\">     Revisá la ejecución fallida en n8n para más detalle.   </p> </div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "a978dcdb-0aeb-4353-8580-4b8fa0c20e3a",
+      "name": "Send a message",
+      "webhookId": "766ff32b-0358-4265-841e-39c30aa28767",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZuRNpgTGzK01vRm0",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "ce05aff8-7d28-4e72-96b9-f010ab33b94f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "08667ab081d5680121290425415f748e98c1ad0a6483c566ebd6fab92497fc6b"
+  },
+  "nodeGroups": [],
+  "id": "fI0cyWQx620UvJeQ",
+  "tags": []
+}
