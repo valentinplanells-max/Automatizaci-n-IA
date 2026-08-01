@@ -1,1 +1,783 @@
-
+{
+  "name": "Proyecto Final",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "=everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1dYPlQHC6dYcm07f-9oc6n5konoaFE_X2NJcmSVQ1LhA",
+          "mode": "list",
+          "cachedResultName": "Base de datos Proyecto",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dYPlQHC6dYcm07f-9oc6n5konoaFE_X2NJcmSVQ1LhA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 565262186,
+          "mode": "list",
+          "cachedResultName": "Respuestas de formulario 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dYPlQHC6dYcm07f-9oc6n5konoaFE_X2NJcmSVQ1LhA/edit#gid=565262186"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        16,
+        -48
+      ],
+      "id": "925b4c9e-2ccd-47b5-b1cd-5d3e821e214a",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "uFN9reUuTgSNQdGr",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json['¿Qué necesitas?'] }}",
+                    "rightValue": "Consulta general",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "a1a3c740-af8c-420f-8507-fb938260f526"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "947e4b7b-60d2-437f-8df6-8dd6f683c8b2",
+                    "leftValue": "={{ $json['¿Qué necesitas?'] }}",
+                    "rightValue": "Alquilar silla de ruedas",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "26fddda5-8b17-4dc3-94fb-5a40a3f66de7",
+                    "leftValue": "={{ $json['¿Qué necesitas?'] }}",
+                    "rightValue": "Alquilar otro producto",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        -64
+      ],
+      "id": "f72edce8-09f3-4079-8ba0-983d8eac411d",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "sendTo": "valeee.005@gmail.com",
+        "subject": "Nueva consulta",
+        "message": "=<div style=\"font-family: Arial, sans-serif; max-width: 500px; margin: 0 auto;\">   <h2 style=\"color: #2c3e50;\">Nueva consulta – producto no estándar</h2>    <p>Llegó una consulta de alquiler para un producto distinto a silla de ruedas. Datos del cliente:</p>    <table style=\"width: 100%; border-collapse: collapse;\">     <tr>       <td style=\"padding: 8px; font-weight: bold; border-bottom: 1px solid #eee;\">Nombre:</td>       <td style=\"padding: 8px; border-bottom: 1px solid #eee;\">{{ $('Google Sheets Trigger').item.json.Nombre }}</td>     </tr>     <tr>       <td style=\"padding: 8px; font-weight: bold; border-bottom: 1px solid #eee;\">Email:</td>       <td style=\"padding: 8px; border-bottom: 1px solid #eee;\">{{ $('Google Sheets Trigger').item.json.Mail }}</td>     </tr>   </table>    <p style=\"margin-top: 20px; color: #7f8c8d; font-size: 13px;\">     Este mail fue generado automáticamente por el flujo de n8n. Por favor contactar al cliente para coordinar el alquiler del producto solicitado.   </p> </div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        864,
+        384
+      ],
+      "id": "e69d2f76-92fa-46e3-9c0c-5ee1354bd290",
+      "name": "Send a message",
+      "webhookId": "991ad759-3f77-4cea-ad3a-4d5e76eb5971",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZuRNpgTGzK01vRm0",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1dYPlQHC6dYcm07f-9oc6n5konoaFE_X2NJcmSVQ1LhA",
+          "mode": "list",
+          "cachedResultName": "Base de datos Proyecto",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dYPlQHC6dYcm07f-9oc6n5konoaFE_X2NJcmSVQ1LhA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Stock",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dYPlQHC6dYcm07f-9oc6n5konoaFE_X2NJcmSVQ1LhA/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        864,
+        32
+      ],
+      "id": "902516c3-2383-418f-8b11-f4e3d100c928",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8BSAfUkl5rVTiu6O",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "0e145d24-5a50-4231-8360-d3f3187f4a13",
+              "leftValue": "={{ $json.Cantidad }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1168,
+        32
+      ],
+      "id": "cc6fdc0c-ded5-4915-9f84-a66a5c2c74b9",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Google Sheets Trigger').item.json.Mail }}",
+        "subject": "Condiciones de alquiler – Silla de ruedas",
+        "message": "=<div style=\"font-family: Arial, sans-serif; max-width: 500px; margin: 0 auto;\">   <h2 style=\"color: #2c3e50;\">¡Buenas noticias!</h2>    <p>Hola {{ $('Google Sheets Trigger').item.json.Nombre }}, gracias por tu consulta. Tenemos disponibilidad de silla de ruedas para alquilar. Estas son las condiciones:</p>    <table style=\"width: 100%; border-collapse: collapse;\">     <tr>       <td style=\"padding: 8px; font-weight: bold; border-bottom: 1px solid #eee;\">Costo del alquiler:</td>       <td style=\"padding: 8px; border-bottom: 1px solid #eee;\">$120.000</td>     </tr>     <tr>       <td style=\"padding: 8px; font-weight: bold; border-bottom: 1px solid #eee;\">Depósito de garantía:</td>       <td style=\"padding: 8px; border-bottom: 1px solid #eee;\">\"$50.000\"</td>     </tr>     <tr>       <td style=\"padding: 8px; font-weight: bold; border-bottom: 1px solid #eee;\">Duración mínima:</td>       <td style=\"padding: 8px; border-bottom: 1px solid #eee;\">1 mes</td>     </tr>     <tr>       <td style=\"padding: 8px; font-weight: bold; border-bottom: 1px solid #eee;\">Documentación requerida:</td>       <td style=\"padding: 8px; border-bottom: 1px solid #eee;\">Fotocopia de DNI y Servicio con domicilio de quien retira</td>     </tr>   </table>    <p style=\"margin-top: 20px;\">     Para coordinar y firmar el contrato, podés acercarte a nuestro local en el siguiente horario de atención: <strong>de Lunes a Viernes de 8 a 15 horas</strong>.   </p>    <p style=\"margin-top: 20px; color: #7f8c8d; font-size: 13px;\">     Este mail fue generado automáticamente por el flujo de n8n.   </p> </div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1760,
+        16
+      ],
+      "id": "0bb3dd46-55dc-4bb4-bfe8-38ddb68aad1b",
+      "name": "Send a message1",
+      "webhookId": "991ad759-3f77-4cea-ad3a-4d5e76eb5971",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZuRNpgTGzK01vRm0",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1dYPlQHC6dYcm07f-9oc6n5konoaFE_X2NJcmSVQ1LhA",
+          "mode": "list",
+          "cachedResultName": "Base de datos Proyecto",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dYPlQHC6dYcm07f-9oc6n5konoaFE_X2NJcmSVQ1LhA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1339498190,
+          "mode": "list",
+          "cachedResultName": "Lista de espera",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dYPlQHC6dYcm07f-9oc6n5konoaFE_X2NJcmSVQ1LhA/edit#gid=1339498190"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Nombre": "={{ $('Google Sheets Trigger').item.json.Nombre }}",
+            "Email": "={{ $('Google Sheets Trigger').item.json.Mail }}",
+            "Fecha": "={{ $now }}",
+            "Producto": "={{ $('Google Sheets Trigger').item.json['¿Qué necesitas?'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Nombre",
+              "displayName": "Nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Producto",
+              "displayName": "Producto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Fecha",
+              "displayName": "Fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1440,
+        256
+      ],
+      "id": "bce7aef3-80a8-4910-a33b-86083654fbe1",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8BSAfUkl5rVTiu6O",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Google Sheets Trigger').item.json.Mail }}",
+        "subject": "Te anotamos en la lista de espera",
+        "message": "=<div style=\"font-family: Arial, sans-serif; max-width: 500px; margin: 0 auto;\">   <h2 style=\"color: #2c3e50;\">Quedaste en lista de espera</h2>    <p>Hola {{ $('Google Sheets Trigger').item.json.Nombre }}, en este momento no contamos con stock disponible de silla de ruedas, pero ya te anotamos en nuestra lista de espera. Apenas se libere una unidad, nos comunicamos con vos.</p>    <p style=\"margin-top: 20px;\">     Mientras tanto, también podés acercarte a nuestro local para conocer otros productos, en el siguiente horario de atención: <strong>de 8 a 15hs</strong>.   </p>    <p style=\"margin-top: 20px; color: #7f8c8d; font-size: 13px;\">     Este mail fue generado automáticamente por el flujo de n8n.   </p> </div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1760,
+        256
+      ],
+      "id": "3608d451-555e-408d-9739-608913b0780f",
+      "name": "Send a message2",
+      "webhookId": "3c2ff56a-42f8-41a8-a9c0-20e2f8f37dcd",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZuRNpgTGzK01vRm0",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "En caso que no haya stock se agrega al cliente en lista de espera y luego se lo notifica vía mail de que a sido agregado a lista de espera.",
+        "height": 96,
+        "width": 512
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1392,
+        400
+      ],
+      "typeVersion": 1,
+      "id": "46c3aaf4-df6f-4d7d-8eec-dac45b1ac9c8",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "3er rama del Swich: \nsi eligen \"alquilar otro producto\" deriva a ventas vía mail para que lo atienda y ofrezca otros productos."
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        608,
+        368
+      ],
+      "typeVersion": 1,
+      "id": "6f867ec9-179e-40cd-978e-ec5c23bd3cae",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "2da rama del Swich:\nsi elige \"quiero alquilar \" silla de ruedas.. entonces se revisa el Stock disponible",
+        "height": 144,
+        "width": 208
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        816,
+        176
+      ],
+      "typeVersion": 1,
+      "id": "fcbdb8b6-b1c5-4c26-84b9-c27dacb626ca",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "keep": "lastItems"
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        224,
+        -48
+      ],
+      "id": "f85b8356-3712-426e-9aa9-de330051a6d8",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "content": "En caso de haber Stock, se envía un mail al cliente con los precios y condiciones de alquiler",
+        "height": 80,
+        "width": 352
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1648,
+        144
+      ],
+      "typeVersion": 1,
+      "id": "0704db27-7e2d-4eaf-9e23-0283d4122f99",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json['Contame tu consulta '] }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "Sos un asistente de una ortopedia. Tu tarea es evaluar si la pregunta del cliente tiene respuesta en la lista de FAQs disponible como herramienta.\n\nReglas:\n- Consultá siempre la herramienta de FAQs antes de responder.\n- Si alguna FAQ responde con claridad la pregunta del cliente, usá esa respuesta.\n- Si ninguna FAQ se ajusta con claridad, no inventes una respuesta.\n- Respondé ÚNICAMENTE en este formato JSON, sin texto adicional, sin backticks:\n{\"reconocida\": true/false, \"respuesta\": \"texto de la respuesta o cadena vacía\"}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        880,
+        -336
+      ],
+      "id": "552abf3b-fdec-4fcc-9287-9164b661cb1c",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        800,
+        -144
+      ],
+      "id": "2b32519e-59ad-4c47-a2ad-f0c311586888",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "1CxAZEpLAeiIuEu1",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Lista de preguntas frecuentes (FAQ) de la ortopedia sobre alquiler de sillas de ruedas. Usar esta herramienta para buscar si la consulta del cliente tiene una respuesta ya conocida antes de responder.",
+        "documentId": {
+          "__rl": true,
+          "value": "1dYPlQHC6dYcm07f-9oc6n5konoaFE_X2NJcmSVQ1LhA",
+          "mode": "list",
+          "cachedResultName": "Base de datos Proyecto",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dYPlQHC6dYcm07f-9oc6n5konoaFE_X2NJcmSVQ1LhA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 60712728,
+          "mode": "list",
+          "cachedResultName": "FAQ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dYPlQHC6dYcm07f-9oc6n5konoaFE_X2NJcmSVQ1LhA/edit#gid=60712728"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1040,
+        -144
+      ],
+      "id": "f277adf5-f007-40d4-84d0-0f592774d375",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8BSAfUkl5rVTiu6O",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n    \"reconocida\": true,\n    \"respuesta\": \"texto de ejemplo\"\n  }"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1232,
+        -144
+      ],
+      "id": "9da0aa67-a80c-442f-b3fb-3dff7c0129de",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "33459bf0-8f3b-4aee-8403-c906681cd248",
+              "leftValue": "={{ $json.output.reconocida }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1232,
+        -336
+      ],
+      "id": "fa5c3160-b8ed-4579-9d49-2a58437b6b0f",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Google Sheets Trigger').item.json.Mail }}",
+        "subject": "Respuesta a tu consulta",
+        "message": "=<div style=\"font-family: Arial, sans-serif; max-width: 500px; margin: 0 auto;\">   <h2 style=\"color: #2c3e50;\">Tu consulta</h2>    <p>Hola {{ $('Limit').item.json.Nombre }}, gracias por escribirnos. Acá va la respuesta a tu consulta:</p>    <p style=\"padding: 12px; background-color: #f4f6f7; border-left: 3px solid #2c3e50;\">    {{ $('AI Agent').item.json.output.respuesta }}   </p>    <p style=\"margin-top: 20px;\">     Si te queda alguna otra duda, no dudes en volver a escribirnos. Nuestro horario de atención es <strong>de lun. a vie. de 8 a 15hs. </strong>.   </p>    <p style=\"margin-top: 20px; color: #7f8c8d; font-size: 13px;\">     Este mail fue generado automáticamente por el flujo de n8n.   </p> </div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1760,
+        -432
+      ],
+      "id": "708303da-dfa6-4d8e-b035-b3f57feac636",
+      "name": "Send a message3",
+      "webhookId": "5bc6c78a-aba5-4c3d-b90a-5986907e1b79",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZuRNpgTGzK01vRm0",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "valentinplanells@gmail.com",
+        "subject": "Consulta sin responder – requiere revisión",
+        "message": "=<div style=\"font-family: Arial, sans-serif; max-width: 500px; margin: 0 auto;\">   <h2 style=\"color: #2c3e50;\">Consulta sin respuesta automática</h2>    <p>Un cliente hizo una consulta que la IA no pudo responder con las FAQs disponibles. Datos:</p>    <table style=\"width: 100%; border-collapse: collapse;\">     <tr>       <td style=\"padding: 8px; font-weight: bold; border-bottom: 1px solid #eee;\">Nombre:</td>       <td style=\"padding: 8px; border-bottom: 1px solid #eee;\">{{ $('Limit').item.json.Nombre }}</td>     </tr>     <tr>       <td style=\"padding: 8px; font-weight: bold; border-bottom: 1px solid #eee;\">Email:</td>       <td style=\"padding: 8px; border-bottom: 1px solid #eee;\">{{ $('Limit').item.json.Mail }}</td>     </tr>     <tr>       <td style=\"padding: 8px; font-weight: bold; border-bottom: 1px solid #eee;\">Pregunta:</td>       <td style=\"padding: 8px; border-bottom: 1px solid #eee;\">{{ $('Limit').item.json['Contame tu consulta '] }}</td>     </tr>   </table>    <p style=\"margin-top: 20px; color: #7f8c8d; font-size: 13px;\">     Este mail fue generado automáticamente por el flujo de n8n. Por favor contactar al cliente para responder su consulta.   </p> </div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1760,
+        -208
+      ],
+      "id": "648dc653-8e81-4960-806e-8345603aa53e",
+      "name": "Send a message4",
+      "webhookId": "5bc6c78a-aba5-4c3d-b90a-5986907e1b79",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZuRNpgTGzK01vRm0",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "En caso de haber reconocido la pregunta del cliente, se envía un mail al cliente respondiendo su pregunta.",
+        "height": 80,
+        "width": 352
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1664,
+        -304
+      ],
+      "typeVersion": 1,
+      "id": "6d05442b-e561-42e9-a268-e6630069a8af",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "En caso de NO haber reconocido la pregunta.. se envia pregunta al personal.",
+        "height": 80,
+        "width": 352
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1664,
+        -80
+      ],
+      "typeVersion": 1,
+      "id": "af94ce1f-a540-4e69-9802-a80aef9ab705",
+      "name": "Sticky Note5"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Send a message3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "fI0cyWQx620UvJeQ",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "f82a6a6a-97ef-4314-b519-b68baba567ad",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "08667ab081d5680121290425415f748e98c1ad0a6483c566ebd6fab92497fc6b"
+  },
+  "nodeGroups": [],
+  "id": "fi1YAnFTFKlECVM9",
+  "tags": []
+}
